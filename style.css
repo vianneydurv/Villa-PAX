@@ -516,3 +516,53 @@
   .page-banner-inner{position:relative; z-index:1; padding:150px 0 50px;}
   .page-banner-inner h1{color:var(--cream); font-size:clamp(2.2rem,5vw,3.4rem); font-weight:400;}
   .page-banner-inner .eyebrow{color:var(--sage);}
+
+/* ==== Logo dans l'en-tête et le pied de page ==== */
+.brand-logo{display:block; line-height:0;}
+.brand-logo img{height:46px; width:auto; display:block; transition:opacity 0.3s ease;}
+.brand-logo .logo-dark{display:none;}
+header.scrolled .brand-logo .logo-light{display:none;}
+header.scrolled .brand-logo .logo-dark{display:block;}
+header.scrolled .brand-logo img{height:40px;}
+.footer-logo{height:58px; width:auto; display:block; margin-bottom:14px;}
+@media (max-width:640px){
+  .brand-logo img{height:36px;}
+  header.scrolled .brand-logo img{height:34px;}
+  .footer-logo{height:50px;}
+}
+
+/* ==== Annotation (note de bas de texte) ==== */
+.fine-print{font-size:0.85rem; opacity:0.75; margin-top:-8px;}
+
+/* ==== Titre « Nous contacter / Nos tarifs » plus lisible ==== */
+.eyebrow-strong{
+  color:var(--forest) !important; font-size:0.82rem; font-weight:500; letter-spacing:0.14em;
+  display:inline-block; padding:7px 14px; background:rgba(169,121,63,0.2);
+  border-left:3px solid var(--brass); border-radius:2px;
+}
+
+/* ==== Page Tarifs ==== */
+.tarifs-block{margin-bottom:72px;}
+.tarifs-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:34px;}
+.tarif-card{background:var(--cream); border:1px solid rgba(34,57,42,0.12); border-radius:3px; padding:30px 32px;}
+.tarif-card h3, .tarifs-infos h3{font-size:1.35rem; font-style:italic; font-weight:500; color:var(--forest); margin-bottom:16px;}
+.tarif-list li{
+  display:flex; justify-content:space-between; align-items:baseline; gap:18px;
+  padding:12px 0; border-bottom:1px solid rgba(34,57,42,0.12); font-size:0.95rem; color:#3b342b;
+}
+.tarif-list li:last-child{border-bottom:none;}
+.tarif-list b{font-family:var(--font-mono); font-size:0.82rem; font-weight:500; color:var(--forest); text-align:right; white-space:nowrap;}
+.tarif-note{margin-top:14px; font-size:0.86rem; color:#5a5145; line-height:1.55;}
+.tarifs-infos{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:34px;}
+.tarifs-infos p, .tarif-bullets li{font-size:0.95rem; color:#3b342b; line-height:1.6;}
+.tarif-bullets li{padding:5px 0 5px 20px; position:relative;}
+.tarif-bullets li::before{content:'—'; position:absolute; left:0; color:var(--brass);}
+.tarifs-cta{font-size:1.1rem; color:var(--forest); margin-bottom:20px;}
+@media (max-width:860px){
+  .tarifs-grid, .tarifs-infos{grid-template-columns:1fr;}
+}
+@media (max-width:480px){
+  .tarif-card{padding:24px 20px;}
+  .tarif-list li{flex-direction:column; gap:4px;}
+  .tarif-list b{text-align:left; white-space:normal;}
+}

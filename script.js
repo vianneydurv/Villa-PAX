@@ -40,6 +40,27 @@ try {
   }
 } catch (e) { /* le menu reste utilisable via la case à cocher CSS */ }
 
+// 3b. Menu mobile : fermeture au clic en dehors, à la touche Échap et au défilement
+try {
+  var navBox = document.getElementById('navToggle');
+  if (navBox) {
+    var closeNav = function () {
+      if (navBox.checked) {
+        navBox.checked = false;
+        var lbl = document.getElementById('menuToggle');
+        if (lbl) lbl.setAttribute('aria-expanded', 'false');
+      }
+    };
+    document.addEventListener('click', function (e) {
+      if (!navBox.checked || e.target === navBox) return;
+      if (e.target.closest && (e.target.closest('.main-nav') || e.target.closest('#menuToggle'))) return;
+      closeNav();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
+    window.addEventListener('scroll', closeNav, { passive: true });
+  }
+} catch (e) { /* la case à cocher CSS suffit pour ouvrir/fermer */ }
+
 // 4. Diaporama de fond du hero (l'image active par défaut reste visible sans JS)
 try {
   var heroLayers = document.querySelectorAll('.hero-bg-layer');

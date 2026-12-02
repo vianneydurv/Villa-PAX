@@ -103,32 +103,54 @@
     header, header.scrolled{
       backdrop-filter:none; -webkit-backdrop-filter:none;
     }
-    nav.main-nav ul{
-      position:fixed; inset:0 0 0 auto; width:78vw; max-width:320px;
-      background:var(--forest-deep); flex-direction:column; gap:0;
-      padding:100px 32px 32px; transform:translateX(100%);
-      transition:transform 0.45s cubic-bezier(.7,0,.2,1);
-      z-index:150; box-shadow:-8px 0 24px rgba(0,0,0,0.35);
+    /* Menu déroulant discret : petite carte sous l'en-tête, fermée par défaut */
+    nav.main-nav{
+      position:absolute; top:100%; right:20px; left:auto; margin-top:8px;
+      min-width:190px; background:var(--forest-deep);
+      border:1px solid rgba(245,240,228,0.12); border-radius:6px;
+      box-shadow:0 10px 28px rgba(0,0,0,0.3);
+      opacity:0; visibility:hidden; pointer-events:none;
+      transform:translateY(-6px);
+      transition:opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+      z-index:150;
     }
-    .nav-toggle-input:checked ~ .main-nav ul{transform:translateX(0);}
-    nav.main-nav a{color:var(--cream); opacity:1; padding:16px 0; border-bottom:1px solid rgba(245,240,228,0.1); width:100%;}
-    .nav-cta{margin-top:20px; display:inline-block; text-align:center;}
+    .nav-toggle-input:checked ~ .main-nav{
+      opacity:1; visibility:visible; pointer-events:auto; transform:none;
+      transition:opacity 0.2s ease, transform 0.2s ease;
+    }
+    nav.main-nav ul{flex-direction:column; gap:0; padding:6px 0;}
+    nav.main-nav li{width:100%;}
+    nav.main-nav a{
+      display:block; width:100%; color:var(--cream); opacity:0.9;
+      padding:13px 22px; border-bottom:none; font-size:0.74rem;
+    }
+    header.scrolled nav.main-nav a{color:var(--cream);}
+    nav.main-nav a.active{color:var(--brass); opacity:1; border-bottom:none;}
+    nav.main-nav a:hover{opacity:1; border-bottom:none;}
+    .nav-cta{
+      background:transparent !important; padding:13px 22px !important;
+      margin:0; border-radius:0; display:block; text-align:left;
+      border-top:1px solid rgba(245,240,228,0.1) !important;
+    }
+    .nav-cta.active{color:var(--brass) !important;}
     .menu-toggle{
       display:flex; align-items:center; justify-content:center;
-      z-index:110; background:none; border:none; cursor:pointer;
-      width:28px; height:20px; position:relative;
+      z-index:160; background:none; border:none; cursor:pointer;
+      width:44px; height:44px; margin-right:-8px; position:relative;
+      -webkit-tap-highlight-color:transparent;
     }
     .menu-toggle span{
-      position:absolute; left:0; width:100%; height:2px; background:var(--cream);
-      transition:all 0.3s ease;
+      position:absolute; left:10px; width:24px; height:2px; background:var(--cream);
+      border-radius:2px; transition:transform 0.25s ease, opacity 0.2s ease, background 0.2s ease;
+      filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35));
     }
-    header.scrolled .menu-toggle span{background:var(--slate);}
-    .menu-toggle span:nth-child(1){top:0;}
-    .menu-toggle span:nth-child(2){top:9px;}
-    .menu-toggle span:nth-child(3){top:18px;}
-    .nav-toggle-input:checked ~ .menu-toggle span:nth-child(1){transform:translateY(9px) rotate(45deg); background:var(--cream) !important;}
+    header.scrolled .menu-toggle span{background:var(--slate); filter:none;}
+    .menu-toggle span:nth-child(1){top:14px;}
+    .menu-toggle span:nth-child(2){top:21px;}
+    .menu-toggle span:nth-child(3){top:28px;}
+    .nav-toggle-input:checked ~ .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg);}
     .nav-toggle-input:checked ~ .menu-toggle span:nth-child(2){opacity:0;}
-    .nav-toggle-input:checked ~ .menu-toggle span:nth-child(3){transform:translateY(-9px) rotate(-45deg); background:var(--cream) !important;}
+    .nav-toggle-input:checked ~ .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
   }
 
   /* ---------- HERO ---------- */
@@ -565,4 +587,14 @@ header.scrolled .brand-logo img{height:40px;}
   .tarif-card{padding:24px 20px;}
   .tarif-list li{flex-direction:column; gap:4px;}
   .tarif-list b{text-align:left; white-space:normal;}
+}
+
+/* ==== Pied de page centré sur mobile ==== */
+@media (max-width:640px){
+  .footer-top{flex-direction:column; align-items:center; text-align:center; gap:30px;}
+  .footer-top > div:first-child{display:flex; flex-direction:column; align-items:center;}
+  .footer-logo{margin:0 auto 14px;}
+  .footer-top p{margin-left:auto; margin-right:auto;}
+  .footer-cols{justify-content:center; text-align:center; gap:36px;}
+  .footer-bottom{justify-content:center; text-align:center;}
 }
